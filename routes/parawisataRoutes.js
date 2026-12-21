@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const c = require('../controllers/ParawisataControllers');
+const c = require('../controllers/parawisataControllers');
 const verifyToken  = require('../middlewares/verifyToken');
 const hanyaRole = require('../middlewares/hanyaRole');
 
