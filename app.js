@@ -1,5 +1,5 @@
 require('dotenv').config();
-const mongoose = require('mongoose');   // tambahkan di antara require lainnya
+const mongoose = require('mongoose');
 const express = require('express');
 const cors = require('cors');
 
@@ -7,16 +7,52 @@ const logger = require('./middlewares/logger');
 const { notFoundHandler, errorHandler } = require('./middlewares/errorHandler');
 
 const parawisataRoutes = require('./routes/parawisataRoutes');
-const fasilitasRoutes = require('./routes/fasilitasRoutes');   // bersama require lainnya
-const authRoutes = require('./routes/authRoutes');   // bersama require lainnya
+const fasilitasRoutes = require('./routes/fasilitasRoutes');
+const authRoutes = require('./routes/authRoutes');
 
 if (!process.env.JWT_SECRET) {
     console.error('JWT_SECRET belum diisi di .env');
-    process.exit(1);
+    if (!process.env.VERCEL) {
+        process.exit(1);
+    }
 }
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// Koneksi MongoDB (di-cache agar aman untuk serverless Vercel)
+let dbPromise = null;
+
+function connectDB() {
+    if (mongoose.connection.readyState === 1) {
+        return Promise.resolve(mongoose);
+    }
+    if (!dbPromise || mongoose.connection.readyState === 0) {
+        if (!process.env.DB_URI) {
+            return Promise.reject(new Error('DB_URI belum diisi di .env'));
+        }
+        dbPromise = mongoose.connect(process.env.DB_URI)
+            .then((conn) => {
+                console.log('Terhubung ke MongoDB');
+                return conn;
+            })
+            .catch((err) => {
+                dbPromise = null;
+                throw err;
+            });
+    }
+    return dbPromise;
+}
+
+async function ensureDB(req, res, next) {
+    try {
+        await connectDB();
+        next();
+    } catch (err) {
+        console.error('Gagal terhubung ke MongoDB:', err.message);
+        next(err);
+    }
+}
 
 // ---------- Middleware global ----------
 app.use(logger);
@@ -38,37 +74,26 @@ app.get('/', (req, res) => {
 });
 
 // ---------- Route per modul ----------
-app.use('/tourist-sport', parawisataRoutes);
-app.use('/fasilitas', fasilitasRoutes);                          // di bawah app.use('/mahasiswa', ...)
-app.use('/auth', authRoutes);                          // sebelum app.use(notFoundHandler)
-
+app.use('/tourist-sport', ensureDB, parawisataRoutes);
+app.use('/fasilitas', ensureDB, fasilitasRoutes);
+app.use('/auth', ensureDB, authRoutes);
 
 // ---------- Handler 404 dan error handler (paling bawah) ----------
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-// app.listen(PORT, () => {
-//     console.log(`Server berjalan di http://localhost:${PORT}`);
-// });
-mongoose.connect(process.env.DB_URI)
-    .then(() => {
-        console.log('Terhubung ke MongoDB');
-        app.listen(PORT, () => console.log(`Server berjalan di http://localhost:${PORT}`));
-    })
-    .catch((err) => {
-        console.error('Gagal terhubung:', err.message);
-        process.exit(1);
-    });
-
-// Koneksi database (jika ada) tetap dijalankan di luar blok app.listen
-// connectDB();
-
-// Jalankan server lokal hanya saat tidak berjalan di Vercel
+// Jalankan server lokal hanya saat tidak berada di Vercel
 if (!process.env.VERCEL) {
-    const PORT = process.env.PORT || 3000;
-    app.listen(PORT, () => {
-        console.log(`Server berjalan di port ${PORT}`);
-    });
+    connectDB()
+        .then(() => {
+            app.listen(PORT, () => {
+                console.log(`Server berjalan di http://localhost:${PORT}`);
+            });
+        })
+        .catch((err) => {
+            console.error('Gagal terhubung:', err.message);
+            process.exit(1);
+        });
 }
 
 module.exports = app;
