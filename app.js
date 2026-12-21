@@ -60,3 +60,15 @@ mongoose.connect(process.env.DB_URI)
         process.exit(1);
     });
 
+// Koneksi database (jika ada) tetap dijalankan di luar blok app.listen
+// connectDB();
+
+// Jalankan server lokal hanya saat tidak berjalan di Vercel
+if (!process.env.VERCEL) {
+    const PORT = process.env.PORT || 3000;
+    app.listen(PORT, () => {
+        console.log(`Server berjalan di port ${PORT}`);
+    });
+}
+
+module.exports = app;
