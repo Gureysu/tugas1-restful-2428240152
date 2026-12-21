@@ -24,6 +24,14 @@ exports.create = async (req, res) => {
 exports.getAll = async (req, res) => {
     const filter = {};
 
+    const pencarian = String(req.query.search || '').trim().slice(0, 100);
+    if (pencarian) {
+        const polaAman = pencarian.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        filter.$or = ['nama', 'kota', 'kategori'].map((field) => ({
+            [field]: { $regex: polaAman, $options: 'i' },
+        }));
+    }
+
     if (req.query.kota) {
         filter.kota = String(req.query.kota);
     }

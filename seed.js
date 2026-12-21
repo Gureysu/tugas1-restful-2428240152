@@ -73,6 +73,111 @@ const DATA_PARIWISATA = [
         kategori: 'Wisata Alam',
         hargaTiket: 10000,
         jamBuka: '08:00 - 17:00'
+    },
+    {
+        nama: 'Air Terjun Temam',
+        kota: 'Lubuklinggau',
+        kategori: 'Wisata Alam',
+        hargaTiket: 10000,
+        jamBuka: '08:00 - 17:00'
+    },
+    {
+        nama: 'Bukit Sulap',
+        kota: 'Lubuklinggau',
+        kategori: 'Wisata Alam',
+        hargaTiket: 15000,
+        jamBuka: '07:00 - 17:00'
+    },
+    {
+        nama: 'Goa Putri',
+        kota: 'Ogan Komering Ulu',
+        kategori: 'Wisata Alam',
+        hargaTiket: 10000,
+        jamBuka: '08:00 - 16:00'
+    },
+    {
+        nama: 'Gunung Dempo',
+        kota: 'Pagar Alam',
+        kategori: 'Wisata Alam',
+        hargaTiket: 15000,
+        jamBuka: '06:00 - 17:00'
+    },
+    {
+        nama: 'Air Terjun Lematang Indah',
+        kota: 'Pagar Alam',
+        kategori: 'Wisata Alam',
+        hargaTiket: 10000,
+        jamBuka: '08:00 - 17:00'
+    },
+    {
+        nama: 'Museum Balaputera Dewa',
+        kota: 'Palembang',
+        kategori: 'Wisata Sejarah',
+        hargaTiket: 5000,
+        jamBuka: '08:00 - 15:00'
+    },
+    {
+        nama: 'Masjid Agung Sultan Mahmud Badaruddin II',
+        kota: 'Palembang',
+        kategori: 'Wisata Religi',
+        hargaTiket: 0,
+        jamBuka: '24 Jam'
+    },
+    {
+        nama: 'Danau Shuji',
+        kota: 'Muara Enim',
+        kategori: 'Wisata Alam',
+        hargaTiket: 10000,
+        jamBuka: '08:00 - 17:00'
+    },
+    {
+        nama: 'Air Terjun Curup Maung',
+        kota: 'Lahat',
+        kategori: 'Wisata Alam',
+        hargaTiket: 10000,
+        jamBuka: '08:00 - 17:00'
+    },
+    {
+        nama: 'Bukit Serelo',
+        kota: 'Lahat',
+        kategori: 'Wisata Alam',
+        hargaTiket: 10000,
+        jamBuka: '07:00 - 17:00'
+    },
+    {
+        nama: 'Taman Kota Prabumulih',
+        kota: 'Prabumulih',
+        kategori: 'Wisata Taman',
+        hargaTiket: 0,
+        jamBuka: '06:00 - 21:00'
+    },
+    {
+        nama: 'Danau Teluk Seruo',
+        kota: 'Ogan Ilir',
+        kategori: 'Wisata Alam',
+        hargaTiket: 5000,
+        jamBuka: '08:00 - 17:00'
+    },
+    {
+        nama: 'Taman Kota Sekayu',
+        kota: 'Musi Banyuasin',
+        kategori: 'Wisata Taman',
+        hargaTiket: 0,
+        jamBuka: '06:00 - 21:00'
+    },
+    {
+        nama: 'Desa Wisata Burai',
+        kota: 'Ogan Ilir',
+        kategori: 'Wisata Budaya',
+        hargaTiket: 5000,
+        jamBuka: '08:00 - 17:00'
+    },
+    {
+        nama: 'Air Terjun Bedegung',
+        kota: 'Muara Enim',
+        kategori: 'Wisata Alam',
+        hargaTiket: 10000,
+        jamBuka: '08:00 - 17:00'
     }
 ];
 
