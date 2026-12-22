@@ -8,6 +8,7 @@ const { notFoundHandler, errorHandler } = require('./middlewares/errorHandler');
 
 const parawisataRoutes = require('./routes/parawisataRoutes');
 const fasilitasRoutes = require('./routes/fasilitasRoutes');
+const kategoriRoutes = require('./routes/kategoriRoutes');
 const authRoutes = require('./routes/authRoutes');
 
 if (!process.env.JWT_SECRET) {
@@ -76,6 +77,7 @@ app.get('/', (req, res) => {
 // ---------- Route per modul ----------
 app.use('/tourist-sport', ensureDB, parawisataRoutes);
 app.use('/fasilitas', ensureDB, fasilitasRoutes);
+app.use('/kategori', ensureDB, kategoriRoutes);
 app.use('/auth', ensureDB, authRoutes);
 
 // ---------- Handler 404 dan error handler (paling bawah) ----------

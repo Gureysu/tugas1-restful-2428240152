@@ -2,6 +2,7 @@
 require('dotenv').config({ quiet: true });
 const mongoose = require('mongoose');
 const Parawisata = require('./models/parawisataModel');
+const Kategori = require('./models/kategoriModel');
 
 const DATA_PARIWISATA = [
     {
@@ -187,6 +188,10 @@ async function main() {
 
         // Menghapus data pariwisata lama
         await Parawisata.deleteMany({});
+        await Kategori.deleteMany({});
+
+        const kategoriUnik = Array.from(new Set(DATA_PARIWISATA.map((item) => item.kategori)));
+        await Kategori.insertMany(kategoriUnik.map((nama) => ({ nama })));
 
         // Memasukkan data pariwisata baru
         const pariwisata = await Parawisata.insertMany(DATA_PARIWISATA);

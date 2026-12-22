@@ -7,6 +7,7 @@ import DetailWisataPage from './pages/DetailWisataPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import WisataPage from './pages/WisataPage.jsx';
 import WajibLogin from './components/WajibLogin.jsx';
+import KategoriPage from './pages/KategoriPage.jsx';
 
 export default function App() {
   return (
@@ -17,6 +18,14 @@ export default function App() {
         <Route index element={<Navigate to="/wisata" replace />} />
         <Route path="wisata" element={<WisataPage />} />
         <Route path="wisata/:id" element={<DetailWisataPage />} />
+        <Route
+          path="kategori"
+          element={
+            <WajibLogin role="admin">
+              <KategoriPage />
+            </WajibLogin>
+          }
+        />
         <Route
           path="profil"
           element={

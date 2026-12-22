@@ -178,10 +178,10 @@ export default function WisataPage() {
     data: categoryResponse,
     error: categoryError,
     reload: reloadCategories,
-  } = useApi('/tourist-sport?limit=50&fields=kategori');
-  const categoryRows = Array.isArray(categoryResponse?.data) ? categoryResponse.data : [];
+  } = useApi('/kategori');
+  const categoryRows = Array.isArray(categoryResponse) ? categoryResponse : [];
   const rawCategories = categoryRows
-    .map((item) => (typeof item.kategori === 'string' ? item.kategori : ''))
+    .map((item) => (typeof item.nama === 'string' ? item.nama : ''))
     .filter(Boolean);
   const categories = Array.from(new Set(rawCategories)).sort((a, b) =>
     a.localeCompare(b, 'id'),

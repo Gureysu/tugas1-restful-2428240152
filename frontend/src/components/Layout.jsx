@@ -19,6 +19,9 @@ export default function Layout() {
               <span className="redup">Memeriksa sesi...</span>
             ) : user ? (
               <>
+                {user.role === 'admin' && (
+                  <Link className="profile-link" to="/kategori">Kategori</Link>
+                )}
                 <Link className="profile-link" to="/profil">Profil</Link>
                 <span className={`badge role-${user.role}`}>{user.role}</span>
               </>

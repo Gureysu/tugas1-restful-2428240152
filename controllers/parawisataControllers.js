@@ -1,4 +1,5 @@
 const Parawisata = require('../models/parawisataModel');
+const Kategori = require('../models/kategoriModel');
 const { errorHttp } = require('../middlewares/errorHandler');
 
 const FASILITAS = ['Parkir', 'Musholla', 'Toilet', 'Kuliner', 'ramahDisabilitas'];
@@ -14,9 +15,21 @@ function angkaAman(nilai, bawaan, min, maks) {
     return Math.min(Math.max(n, min), maks);
 }
 
+async function kategoriAman(nama) {
+    if (typeof nama !== 'string' || !nama.trim()) {
+        throw errorHttp(400, 'kategori wajib diisi');
+    }
+    const kategori = await Kategori.findOne({
+        nama: { $regex: `^${nama.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, $options: 'i' }
+    });
+    if (!kategori) throw errorHttp(400, 'Kategori tidak ditemukan');
+    return kategori.nama;
+}
+
 exports.create = async (req, res) => {
     const { nama, kota, kategori, hargaTiket, jamBuka, fasilitas } = req.body;
-    const parawisata = await Parawisata.create({ nama, kota, kategori, hargaTiket, jamBuka, fasilitas });
+    const kategoriValid = await kategoriAman(kategori);
+    const parawisata = await Parawisata.create({ nama, kota, kategori: kategoriValid, hargaTiket, jamBuka, fasilitas });
     res.status(201).json(parawisata);
 };
 
@@ -95,9 +108,10 @@ exports.getById = async (req, res) => {
 
 exports.update = async (req, res) => {
     const { nama, kota, kategori, hargaTiket, jamBuka, fasilitas } = req.body;
+    const kategoriValid = await kategoriAman(kategori);
     const data = await Parawisata.findByIdAndUpdate(
         req.params.id,
-        { nama, kota, kategori, hargaTiket, jamBuka, fasilitas },
+        { nama, kota, kategori: kategoriValid, hargaTiket, jamBuka, fasilitas },
         { returnDocument: 'after', runValidators: true }
     );
     if (!data) throw errorHttp(404, 'Data tidak ditemukan');
